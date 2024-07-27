@@ -1,0 +1,25 @@
+`PasswordShakerFile` is the [PasswordShaker](https://github.com/do-/node-pwd-shaker/wiki/PasswordShaker) descendant implementing the `pepper` computed property reading the file by the `path` set by the constructor.
+
+```js
+const {PasswordShaker} = require ('pwd-shaker')
+
+const shaker = new PasswordShaker ({
+  path         : '/etc/this_information_system/secret_pepper',
+  // order     : ['pepper', 'salt', 'pwd'],
+  // algorithm : 'sha256',
+  // encoding  : 'hex',
+})
+
+const pwd  = //...
+const salt = shaker.sprinkle (32), 
+const hash = shaker.cook (pwd, salt)
+
+//..
+
+if (shaker.test (hash, pwd, salt)) {
+  // auth OK
+}
+else {
+  // kick out
+}
+```
