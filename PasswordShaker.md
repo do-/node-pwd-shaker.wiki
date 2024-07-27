@@ -30,19 +30,17 @@ The only parameter is the bag of options (see below).
 ## Options
 | Name  | Default | Description
 | ----------| --| -------- | 
-| `path` | | The absolute path to the [pepper](https://en.wikipedia.org/wiki/Pepper_(cryptography)) file
+| `order` | ['pepper', 'salt', 'pwd'] | The order in which the components are fed to [hash.update](https://nodejs.org/api/crypto.html#hashupdatedata-inputencoding)
 | `algorithm` | 'sha256' | the argument for [createHash](https://nodejs.org/docs/latest/api/crypto.html#cryptocreatehashalgorithm-options)
 | `encoding` | 'hex' | how binary data is represented in strings
 
-# Computed property
+# Properties
 ## `pepper`
-The getter of this property reads the file at `path` (without any caching) and returns its content as a `Buffer` instance.
-
-It may be overridden in descendants to provide other sources for `pepper` values.
+The constant used with every call for `cook()` if mentioned in `order`.
 
 # Methods
 ## `cook (raw, salt)`
-Computes the hash of the concatenation of `pepper`, `salt` and `raw` according to `algorithm` and returns it as a string using the `encoding`.
+Creates the hash of according to `algorithm`, [update](https://nodejs.org/api/crypto.html#hashupdatedata-inputencoding)s it following the `order` and returns its digest as a string using the `encoding`.
 
 ## `test (hash, raw, salt)`
 Compares `hash` to the result of `cook (raw, salt)` using [crypto.timingSafeEqual](https://nodejs.org/docs/latest/api/crypto.html#crypto_crypto_timingsafeequal_a_b).
