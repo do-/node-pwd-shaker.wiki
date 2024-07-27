@@ -2,4 +2,4 @@
 
 It is totally based on the standard [crypto](https://nodejs.org/api/crypto.html) module and use no external dependencies.
 
-As its basic feature is apply so called [salt](https://en.wikipedia.org/wiki/Salt_(cryptography)) and [pepper](https://en.wikipedia.org/wiki/Pepper_(cryptography)), it's named after the corresponding [condiment dispensers](https://en.wikipedia.org/wiki/Salt_and_pepper_shakers).
+As the basic feature here is to apply so called [_salt_](https://en.wikipedia.org/wiki/Salt_(cryptography)) and [_pepper_](https://en.wikipedia.org/wiki/Pepper_(cryptography)), it's named after the corresponding [condiment dispensers](https://en.wikipedia.org/wiki/Salt_and_pepper_shakers).
