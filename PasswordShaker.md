@@ -11,12 +11,15 @@ const shaker = new PasswordShaker ({
 
 shaker.pepper = 'Kampot'
 
-const pwd  = //...
-const salt = shaker.sprinkle (32), 
+const {login, pwd} = //...available from input
+const salt = shaker.sprinkle (32)
 const hash = shaker.cook (pwd, salt)
+// store login+hash+salt instead of login+pwd
 
-//..
+//...then...
 
+const {login, pwd} = //...available from input
+const {hash, salt} = //...fetch by login
 if (shaker.test (hash, pwd, salt)) {
   // auth OK
 }
