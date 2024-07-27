@@ -1,39 +1,28 @@
-`PasswordShaker` is a standalone class implementing some routine tasks related to one-way password encryption.
-
-It's presumed to be one of the [Application](Application)'s `globals`, to be injected in each related [Job](Job) instance:
+`PasswordShaker` is a class implementing some routine tasks related to one-way password encryption.
 
 ```js
-// MyApplication.js:
-const {PasswordShaker} = require ('doix')
+const {PasswordShaker} = require ('pwd-shaker')
 
-module.exports = class extends Application {
-  constructor (conf, logger) {
-    super ({	    	
-      logger,
-      globals: {
-        conf,
-        pwd: new PasswordShaker ({
-          path:       conf.auth.pepper_file,
-//        algorithm: 'sha256',
-//        encoding:  'hex',
-        }),
-//...
+const shaker = new PasswordShaker ({
+  // order     : ['pepper', 'salt', 'pwd'],
+  // algorithm : 'sha256',
+  // encoding  : 'hex',
+})
 
-// users.js (setting password):
-do_set_password_users:
-    async function () {
-    	const {db, rq: {id, password}, pwd} = this
-        const salt = pwd.sprinkle (32), 
-        const password = pwd.cook (p1, salt)
-        return db.update ('users', {id, salt, password})
-    }
+shaker.pepper = 'Kampot'
 
-// sessions.js (checking password):
-do_create_sessions: 
-    async function () {
-    	const {app, db, rq: {data: {login, password}}} = this
-    	const u = await db.getObject ('SELECT * FROM users WHERE login = ?', [login])
-        if (!this.pwd.test (u.password, password, u.salt)) throw //...
+const pwd  = //...
+const salt = shaker.sprinkle (32), 
+const hash = shaker.cook (pwd, salt)
+
+//..
+
+if (shaker.test (hash, pwd, salt)) {
+  // auth OK
+}
+else {
+  // kick out
+}
 ```
 
 # Constructor 
